@@ -53,7 +53,8 @@
       "ios": {
         "buildFromSource": [
           "ExpoUI",
-          "expo-dev-menu"
+          "expo-dev-menu",
+          "expo-dev-launcher"
         ]
       }
     }
