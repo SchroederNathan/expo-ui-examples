@@ -1,6 +1,6 @@
 # Expo UI Examples
 
-A collection of small, self-contained [`@expo/ui`](https://docs.expo.dev/versions/v58.0.0/sdk/ui/) demos (Expo SDK 58 beta). The whole app is built with Expo UI.
+A collection of small, self-contained [`@expo/ui`](https://docs.expo.dev/versions/v59.0.0/sdk/ui/) demos (Expo SDK 59 beta). The whole app is built with Expo UI.
 
 ## Examples
 
@@ -14,6 +14,7 @@ A collection of small, self-contained [`@expo/ui`](https://docs.expo.dev/version
 | [Rich Text Editor](src/examples/rich-text-editor) | Two `ConcentricRectangle` panels (iOS 26+; plain rounded panels before that), with a segmented format bar that rides the keyboard's safe area |
 | [Apple Zoom](src/examples/apple-zoom) | A photo grid whose thumbnails zoom into a full-screen photo with `Link.AppleZoom` (iOS 18+) |
 | [Color Picker](src/examples/color-picker) | The native SwiftUI `ColorPicker` repainting the whole page with the selected color |
+| [Navigation Split View](src/examples/split-view) | A three-column SwiftUI mail client that adapts to the available width |
 | [Hinge](src/examples/hinge) | `expo-hinge` angle and status, native grouped session stats, and adaptive `ArrangementView` panels (iOS 27.1+) |
 
 ### Android
@@ -32,7 +33,7 @@ A collection of small, self-contained [`@expo/ui`](https://docs.expo.dev/version
 | [Universal Settings](src/examples/universal-settings) | One tree of universal components rendering as a SwiftUI `Form` and a Material 3 grouped list, with every control wired back into `Host` |
 | [Bottom Sheet](src/examples/bottom-sheet) | A universal `BottomSheet` that fits its content and grows as additional rows are revealed |
 
-Each example lives in its own folder under `src/examples/` with all of its components, so a demo can be dropped into any Expo SDK 58 project as-is. New examples register themselves in [`src/examples/registry.ts`](src/examples/registry.ts), where `platform` decides which list they appear in — `'universal'` puts an example in both.
+Each example lives in its own folder under `src/examples/` with all of its components, so a demo can be dropped into any Expo SDK 59 project as-is. Register iOS and Android demos in [`registry.ts`](src/examples/registry.ts). Put shared demos in [`universal-examples.ts`](src/examples/universal-examples.ts) so all three platforms can load them without importing native views on web.
 
 An example that demos a navigation transition needs its own routes, since the transition is played by the router. Those examples own thin files under `src/app/` that render screens from the example folder — a single detail route like [`src/app/apple-zoom/[id].tsx`](src/app/apple-zoom/%5Bid%5D.tsx), or a whole `NativeTabs` layout like [`src/app/mini-player/`](src/app/mini-player).
 
@@ -41,6 +42,8 @@ An example that demos a navigation transition needs its own routes, since the tr
 Android icons come from [`@expo/material-symbols`](https://www.npmjs.com/package/@expo/material-symbols), one import per icon, and iOS icons are SF Symbols by name.
 
 ## Get started
+
+Use Node.js 22.13 or later and Bun. Android builds need SDK Platform 37.1 and NDK r28c. For iOS, use Xcode 26.4 or later with CocoaPods. The Hinge layout requires Xcode 27.1 or later.
 
 1. Install dependencies
 
@@ -56,9 +59,13 @@ Android icons come from [`@expo/material-symbols`](https://www.npmjs.com/package
    bun run android
    ```
 
-Both scripts run a native build (`expo run:*`) — `@expo/ui` renders real SwiftUI and Jetpack Compose views, so Expo Go isn't enough.
+Both commands build a development client. Rebuild after upgrading from SDK 58 so the native modules match the JavaScript bundle. If you generated `ios/` or `android/` on SDK 58, save any manual native edits before regenerating those directories with `bunx expo prebuild --clean`.
 
-The iOS Hinge example needs Xcode 27.1+ and iOS 27.1+. `package.json` builds the `ExpoUI` pod from source so the new `ArrangementView` is compiled against the local SDK. The SDK 58.0.14 precompiled framework does not include the native arrangement container. The Android Hinge screen shares its session logic and needs Android 11+ and a public hinge-angle sensor; `isAvailable()` alone does not confirm sensor support.
+Run `bun run web` for Universal Settings and Bottom Sheet. The SwiftUI and Jetpack Compose demos require their respective native apps.
+
+The project builds `ExpoUI` from source to use the local iOS 27.1 SDK for Hinge’s `ArrangementView`. In the SDK 59 beta, compiling `expo-dev-menu` from source preserves its `Main` subspec. Compiling `expo-dev-launcher` alongside it prevents a missing `EXDevMenu.framework` crash on launch.
+
+The iOS Hinge example needs iOS 27.1+. The Android Hinge screen uses the same session logic and needs Android 11+ with a public hinge-angle sensor. `isAvailable()` alone does not confirm sensor support.
 
 `bun run lint` runs ESLint and `bun run format` applies the repo's Prettier config.
 
@@ -107,11 +114,14 @@ src/
     _layout.tsx         Stack navigator
     index.tsx           SwiftUI list of the iOS and universal examples
     index.android.tsx   Jetpack Compose list of the Android and universal examples
+    index.web.tsx       List of universal examples
     [slug].tsx          Renders the example matching the route
     apple-zoom/         Route files owned by the Apple Zoom example
     mini-player/        Route files owned by the Tab Bar Mini Player example
   examples/
-    registry.ts         One entry per example (slug, title, icons, screen, platform)
+    registry.ts         Native examples and platform filtering
+    registry.web.ts     Exposes only the shared demos to web routes
+    universal-examples.ts  Shared demos for iOS, Android, and web
     <example>/
       index.tsx         The example's screen
       *.tsx             The example's components
