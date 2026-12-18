@@ -19,20 +19,21 @@ import { PhotoGrid } from './photo-grid';
 import { PhotoTabs } from './photo-tabs';
 import type { Collection } from './photos';
 
-const EDGE_FRACTION = 0.28;
+const EDGE_FRACTION = 0.2;
 
-// Android 13+. Ease the blur radius down to zero before the sharp center.
-const EDGE_BLUR = BlurRadiusSpec.verticalGradient([
+// Scale the blur stops with the tint so both fades end at the same point.
+const TOP_STOPS = [
   { fraction: 0, radius: 40 },
-  { fraction: 0.08, radius: 23 },
-  { fraction: 0.16, radius: 7 },
-  { fraction: 0.22, radius: 2 },
+  { fraction: EDGE_FRACTION * 0.3, radius: 23 },
+  { fraction: EDGE_FRACTION * 0.6, radius: 7 },
+  { fraction: EDGE_FRACTION * 0.8, radius: 2 },
   { fraction: EDGE_FRACTION, radius: 0 },
-  { fraction: 1 - EDGE_FRACTION, radius: 0 },
-  { fraction: 0.78, radius: 2 },
-  { fraction: 0.84, radius: 7 },
-  { fraction: 0.92, radius: 23 },
-  { fraction: 1, radius: 40 },
+];
+
+// Android 13+. Mirror the stops at the bottom and keep the center sharp.
+const EDGE_BLUR = BlurRadiusSpec.verticalGradient([
+  ...TOP_STOPS,
+  ...TOP_STOPS.map(({ fraction, radius }) => ({ fraction: 1 - fraction, radius })).reverse(),
 ]);
 
 export default function ProgressiveBlurScreen() {
