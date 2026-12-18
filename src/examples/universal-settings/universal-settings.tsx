@@ -107,7 +107,11 @@ export function UniversalSettings({ onBack }: Props) {
                     backgroundColor: 'rgba(0, 0, 0, 0.001)',
                   }}
                   onPress={onBack}>
-                  <Icon name={BACK} size={20} color={titleColor} accessibilityLabel="Back" />
+                  {BACK ? (
+                    <Icon name={BACK} size={20} color={titleColor} accessibilityLabel="Back" />
+                  ) : (
+                    <Text textStyle={{ color: titleColor }}>Back</Text>
+                  )}
                 </Row>
                 <Text textStyle={{ fontSize: 30, fontWeight: '700', color: titleColor }}>
                   Settings

@@ -1,14 +1,13 @@
-import BottomPanelOpen from '@expo/material-symbols/bottom_panel_open.xml';
 import DevicesFold from '@expo/material-symbols/devices_fold.xml';
 import Palette from '@expo/material-symbols/palette.xml';
 import ProgressActivity from '@expo/material-symbols/progress_activity.xml';
-import Tune from '@expo/material-symbols/tune.xml';
 import ViewCarousel from '@expo/material-symbols/view_carousel.xml';
 import type { Href } from 'expo-router';
 import type { ComponentType } from 'react';
 import { Platform, type ImageSourcePropType } from 'react-native';
 import type { SFSymbol } from 'sf-symbols-typescript';
 
+import { UNIVERSAL_EXAMPLES } from './universal-examples';
 import AnimatedSymbolsScreen from './animated-symbols';
 import NumericTransitionsScreen from './numeric-transitions';
 import SwiftChartsScreen from './swift-charts';
@@ -16,10 +15,8 @@ import LiquidGlassScreen from './liquid-glass';
 import RichTextEditorScreen from './rich-text-editor';
 import MaterialYouScreen from './material-you';
 import ExpressiveLoadersScreen from './expressive-loaders';
-import UniversalSettingsScreen from './universal-settings';
 import AppleZoomScreen from './apple-zoom';
 import MaterialCarouselScreen from './material-carousel';
-import BottomSheetScreen from './bottom-sheet';
 import MiniPlayerScreen from './mini-player';
 import ColorPickerScreen from './color-picker';
 import SplitViewScreen from './split-view';
@@ -119,15 +116,6 @@ export const EXAMPLES: Example[] = [
     screen: ExpressiveLoadersScreen,
   },
   {
-    slug: 'universal-settings',
-    title: 'Universal Settings',
-    description: 'One tree of universal components — a Form on iOS, a Material 3 list on Android',
-    systemImage: 'switch.2',
-    platform: 'universal',
-    materialIcon: Tune,
-    screen: UniversalSettingsScreen,
-  },
-  {
     slug: 'material-carousel',
     title: 'Material 3 Carousel',
     description: 'Hero, multi-browse, and uncontained carousels browsing one photo set',
@@ -135,15 +123,6 @@ export const EXAMPLES: Example[] = [
     platform: 'android',
     materialIcon: ViewCarousel,
     screen: MaterialCarouselScreen,
-  },
-  {
-    slug: 'bottom-sheet',
-    title: 'Bottom Sheet',
-    description: 'A universal bottom sheet that grows to fit its content',
-    systemImage: 'rectangle.bottomhalf.inset.filled',
-    platform: 'universal',
-    materialIcon: BottomPanelOpen,
-    screen: BottomSheetScreen,
   },
   {
     slug: 'mini-player',
@@ -187,6 +166,7 @@ export const EXAMPLES: Example[] = [
     materialIcon: DevicesFold,
     screen: AndroidHingeScreen,
   },
+  ...UNIVERSAL_EXAMPLES,
 ];
 
 export const IOS_EXAMPLES = EXAMPLES.filter((e) => (e.platform ?? 'ios') === 'ios');
@@ -194,25 +174,14 @@ export const ANDROID_EXAMPLES = EXAMPLES.filter(
   (e): e is AndroidExample => e.platform === 'android'
 );
 
-/**
- * Listed under their own heading on both home screens rather than mixed into the
- * platform lists — the point of a universal example is that it isn't either one.
- */
-export const UNIVERSAL_EXAMPLES = EXAMPLES.filter(
-  (e): e is UniversalExample => e.platform === 'universal'
+export { UNIVERSAL_EXAMPLES };
+
+// A deep link must never mount SwiftUI on Android or Compose on iOS.
+export const AVAILABLE_EXAMPLES = EXAMPLES.filter(
+  (example) => example.platform === 'universal' || (example.platform ?? 'ios') === Platform.OS
 );
 
 /** Where the home lists send an example: its own route, or the shared `/[slug]`. */
 export function hrefFor(example: Example): Href {
   return example.href ?? { pathname: '/[slug]', params: { slug: example.slug } };
-}
-
-/**
- * Whether the example can render here. Platform-specific examples mount SwiftUI or
- * Compose views that the other platform cannot create, so deep links to them must
- * be turned away.
- */
-export function runsOnThisPlatform(example: Example): boolean {
-  const platform = example.platform ?? 'ios';
-  return platform === 'universal' || platform === Platform.OS;
 }

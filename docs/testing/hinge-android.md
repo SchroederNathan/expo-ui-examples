@@ -1,6 +1,6 @@
 # Android Hinge validation
 
-Passed on 2026-10-13 with the Pixel Fold profile, Android API 36, Expo 58.0.6, and expo-hinge 58.0.1. The saved virtual device is `Expo_Hinge_Fold_API_36`.
+Passed on 2026-12-18 with the Pixel Fold profile, Android API 36, Expo 59.0.5, and `expo-hinge` 59.0.0.
 
 The Android examples list opens the Hinge screen at `/hinge-android`. This screen uses live sensor events and shares the iOS demo's session hook.
 
@@ -14,8 +14,8 @@ Verified in the running native app:
 - Scrolling exposes Reset session on the inner display. Pressing it at 75° sets both limits to 75° and the event count to zero.
 - A subsequent 45° reading changes the minimum to 45°, keeps the maximum at 75°, and increments the event count to one.
 
-The native Android build, TypeScript check, ESLint, and React Doctor pass. React Doctor reports 100/100. No JavaScript warnings or errors were captured during the connected debugger checks.
+The SDK 59 beta check used an arm64 debug build, `agent-device` snapshots and screenshots, and the emulator's `hinge-angle0` sensor. The accessibility tree sometimes retained an earlier reading after a sensor change. Screenshots confirmed the rendered angle, range, and event count.
 
-Validation used Argent screenshots and accessibility snapshots. The inspector sometimes retained an earlier snapshot after sensor or display changes; reconnecting the scoped Android inspection services produced fresh snapshots. The rendered readings continued to update.
+The same checks passed on 2026-10-13 with Expo 58.0.6 and `expo-hinge` 58.0.1.
 
 See the [README emulator instructions](../../README.md#test-hinge-on-an-android-emulator) to repeat the checks. A passing emulator test does not establish whether a physical Fold 8 exposes the public hinge-angle sensor.

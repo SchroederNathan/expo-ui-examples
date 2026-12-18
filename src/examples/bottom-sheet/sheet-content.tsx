@@ -22,8 +22,8 @@ type Props = {
 
 // No `snapPoints` is the whole trick: the sheet fits its content on both
 // platforms (fitToContents on iOS, intrinsic M3 sizing on Android), so the
-// rows animating in on Continue is what grows it. BottomSheet hosts itself —
-// it must stay a sibling of the screen's Host, never a child.
+// rows animating in on Continue grow it. Here the sheet creates its own Host
+// because the screen's Host only wraps the launcher.
 export function HealthSyncSheet({ isPresented, onDismiss }: Props) {
   const [visibleRows, setVisibleRows] = useState(0);
   const allShown = visibleRows >= ROW_COUNT;

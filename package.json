@@ -4,37 +4,37 @@
   "version": "1.0.0",
   "dependencies": {
     "@expo/material-symbols": "^0.1.1",
-    "@expo/ui": "~58.0.14",
-    "expo": "~58.0.6",
-    "expo-asset": "~58.0.13",
-    "expo-constants": "~58.0.10",
-    "expo-dev-client": "~58.0.11",
-    "expo-device": "~58.0.5",
+    "@expo/ui": "~59.0.4",
+    "expo": "~59.0.5",
+    "expo-asset": "~59.0.2",
+    "expo-constants": "~59.0.1",
+    "expo-dev-client": "~59.0.2",
+    "expo-device": "~59.0.0",
     "expo-device-hub": "^0.13.0",
-    "expo-font": "~58.0.7",
-    "expo-glass-effect": "~58.0.3",
-    "expo-hinge": "~58.0.1",
-    "expo-image": "~58.0.13",
-    "expo-linking": "~58.0.11",
-    "expo-router": "~58.0.16",
-    "expo-splash-screen": "~58.0.6",
-    "expo-status-bar": "~58.0.3",
-    "expo-symbols": "~58.0.4",
-    "expo-system-ui": "~58.0.5",
+    "expo-font": "~59.0.1",
+    "expo-glass-effect": "~59.0.0",
+    "expo-hinge": "~59.0.0",
+    "expo-image": "~59.0.4",
+    "expo-linking": "~59.0.1",
+    "expo-router": "~59.0.5",
+    "expo-splash-screen": "~59.0.3",
+    "expo-status-bar": "~59.0.0",
+    "expo-symbols": "~59.0.0",
+    "expo-system-ui": "~59.0.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-native": "0.88.0-rc.3",
-    "react-native-gesture-handler": "~3.2.1",
-    "react-native-reanimated": "4.7.0",
-    "react-native-safe-area-context": "~5.9.1",
-    "react-native-screens": "~4.28.0",
-    "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.13.0"
+    "react-native": "0.89.1",
+    "react-native-gesture-handler": "~3.5.1",
+    "react-native-reanimated": "4.8.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "0.22.0",
+    "react-native-worklets": "0.14.1"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
     "eslint": "^9",
-    "eslint-config-expo": "~58.0.4",
+    "eslint-config-expo": "~59.0.0",
     "prettier": "^3",
     "sf-symbols-typescript": "^2.2.0",
     "typescript": "~6.0.3"
@@ -52,10 +52,12 @@
     "autolinking": {
       "ios": {
         "buildFromSource": [
-          "ExpoUI"
+          "ExpoUI",
+          "expo-dev-menu",
+          "expo-dev-launcher"
         ]
       }
     }
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "bun@1.2.22"
 }
