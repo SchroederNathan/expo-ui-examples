@@ -1,13 +1,17 @@
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 
-import { EXAMPLES, runsOnThisPlatform } from '@/examples/registry';
+import { AVAILABLE_EXAMPLES } from '@/examples/registry';
+
+export function generateStaticParams() {
+  return AVAILABLE_EXAMPLES.map(({ slug }) => ({ slug }));
+}
 
 export default function ExampleScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const example = EXAMPLES.find((e) => e.slug === slug);
+  const example = AVAILABLE_EXAMPLES.find((e) => e.slug === slug);
 
   // Unknown slugs and deep links to the other platform's examples go back to the list.
-  if (!example || !runsOnThisPlatform(example)) {
+  if (!example) {
     return <Redirect href="/" />;
   }
 
