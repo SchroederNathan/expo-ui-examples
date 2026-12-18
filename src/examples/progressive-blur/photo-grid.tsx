@@ -17,7 +17,7 @@ const GAP = 6;
 
 export function PhotoGrid({ collection }: { collection: Collection }) {
   const { width } = useWindowDimensions();
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   // Keep enough rows to scroll even in the smaller, 12-photo collections.
   const columns = width >= 720 ? 3 : 2;
   const tileWidth = (width - (columns + 1) * GAP) / columns;
@@ -30,7 +30,7 @@ export function PhotoGrid({ collection }: { collection: Collection }) {
   return (
     <LazyColumn
       modifiers={[fillMaxSize()]}
-      contentPadding={{ start: GAP, end: GAP, top, bottom: bottom + 128 }}
+      contentPadding={{ start: GAP, end: GAP, bottom: bottom + 128 }}
       verticalArrangement={{ spacedBy: GAP }}>
       {rows.map((row) => (
         <Row

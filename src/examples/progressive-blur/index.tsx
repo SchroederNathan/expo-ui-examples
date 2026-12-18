@@ -10,10 +10,12 @@ import {
   height,
 } from '@expo/ui/jetpack-compose/modifiers';
 import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { useColorScheme } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GalleryHeader } from './gallery-header';
 import { PhotoGrid } from './photo-grid';
 import { PhotoTabs } from './photo-tabs';
 import type { Collection } from './photos';
@@ -21,8 +23,8 @@ import type { Collection } from './photos';
 // Android 13+. Fractions run from top to bottom, and radii are in dp.
 // Between the two zero-radius stops, the photos stay sharp.
 const EDGE_BLUR = BlurRadiusSpec.verticalGradient([
-  { fraction: 0, radius: 34 },
-  { fraction: 0.15, radius: 0 },
+  { fraction: 0, radius: 42 },
+  { fraction: 0.2, radius: 0 },
   { fraction: 0.8, radius: 0 },
   { fraction: 1, radius: 42 },
 ]);
@@ -35,14 +37,15 @@ export default function ProgressiveBlurScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
+      <StatusBar style="light" />
       <Host style={{ flex: 1 }}>
         <Box contentAlignment="bottomCenter" modifiers={[fillMaxSize(), background(surface)]}>
           {/* Blur the fixed viewport so the photos scroll through the gradient. */}
           <Box modifiers={[fillMaxSize(), blur(EDGE_BLUR)]}>
             <PhotoGrid key={collection} collection={collection} />
 
-            {/* The blur also softens the edges of the tints behind the system and tab icons. */}
-            <Box modifiers={[fillMaxWidth(), height(top), background(surface + 'bf')]} />
+            {/* Soften the tints with the photos while keeping the header and tabs sharp. */}
+            <Box modifiers={[fillMaxWidth(), height(top + 56), background('#00000052')]} />
             <Box
               modifiers={[
                 align('bottomCenter'),
@@ -53,6 +56,7 @@ export default function ProgressiveBlurScreen() {
             />
           </Box>
 
+          <GalleryHeader />
           <PhotoTabs selected={collection} onSelect={setCollection} />
         </Box>
       </Host>
