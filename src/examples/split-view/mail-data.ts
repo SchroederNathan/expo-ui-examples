@@ -60,22 +60,22 @@ export type Message = {
 
 export const MESSAGES: Message[] = [
   {
-    id: 'sdk-58',
+    id: 'sdk-59-beta',
     mailbox: 'inbox',
     sender: 'Expo',
     color: '#000000',
     vip: true,
-    subject: 'SDK 58 is here',
+    subject: 'SDK 59 beta is here',
     body: [
-      'SDK 58 is out today. It ships React Native 0.88, a faster Expo Router, and new SwiftUI and Jetpack Compose components in Expo UI.',
-      'NavigationSplitView now reports its column visibility and the preferred compact column, so one tree can lay itself out for an iPhone, an iPad, or a foldable.',
+      'Try the Expo SDK 59 beta with React Native 0.89 and React Native Web 0.22.',
+      'Most SwiftUI views in Expo UI now use Expo Modules 2.0. On Android, try the new navigation drawers and progressive blur.',
       '— The Expo team',
     ],
     time: '9:41 AM',
     date: 'Today, 9:41 AM',
     unread: true,
     flagged: false,
-    attachment: { name: 'sdk-58-release-notes.pdf', size: '240 KB' },
+    attachment: { name: 'sdk-59-beta-release-notes.pdf', size: '240 KB' },
   },
   {
     id: 'duo',
