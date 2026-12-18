@@ -14,7 +14,6 @@ import {
   tween,
   width,
 } from '@expo/ui/jetpack-compose/modifiers';
-import { useColorScheme } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { Collection } from './photos';
@@ -27,13 +26,13 @@ const TABS = [
 ] as const;
 
 type Props = {
+  ink: string;
   selected: Collection;
   onSelect: (collection: Collection) => void;
 };
 
-export function PhotoTabs({ selected, onSelect }: Props) {
+export function PhotoTabs({ ink, selected, onSelect }: Props) {
   const { bottom } = useSafeAreaInsets();
-  const ink = useColorScheme() === 'dark' ? '#ffffff' : '#101010';
 
   return (
     <Row
@@ -48,7 +47,7 @@ export function PhotoTabs({ selected, onSelect }: Props) {
             modifiers={[
               size(72, 48),
               clip(Shapes.Circle),
-              background(active ? ink + '12' : 'transparent', {
+              background(active ? ink + '1a' : 'transparent', {
                 animationSpec: tween({ durationMillis: 160 }),
               }),
               selectable(active, () => onSelect(label), 'tab'),
@@ -56,7 +55,7 @@ export function PhotoTabs({ selected, onSelect }: Props) {
             <Icon
               source={icon}
               size={26}
-              tint={active ? ink : ink + '80'}
+              tint={active ? ink : ink + '99'}
               contentDescription={label}
             />
           </Box>
