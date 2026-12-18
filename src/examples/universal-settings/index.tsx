@@ -14,7 +14,9 @@ export default function UniversalSettingsScreen() {
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <UniversalSettings onBack={() => router.back()} />
+      <UniversalSettings
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      />
     </>
   );
 }

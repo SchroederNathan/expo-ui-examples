@@ -127,9 +127,11 @@ type RowProps = {
 function Row({ icon, text, height, colors }: RowProps) {
   return (
     <View style={[styles.row, { height }]}>
-      <Host style={styles.rowIcon}>
-        <Icon name={icon} size={20} color={colors.secondaryLabel} />
-      </Host>
+      {icon ? (
+        <Host style={styles.rowIcon}>
+          <Icon name={icon} size={20} color={colors.secondaryLabel} />
+        </Host>
+      ) : null}
       <Text numberOfLines={MAX_LINES} style={[styles.rowText, { color: colors.label }]}>
         {text}
       </Text>

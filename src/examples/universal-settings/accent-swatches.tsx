@@ -1,5 +1,5 @@
 import Check from '@expo/material-symbols/check.xml';
-import { Icon, Row } from '@expo/ui';
+import { Icon, Row, Text } from '@expo/ui';
 
 import { ACCENTS } from './accents';
 
@@ -41,15 +41,23 @@ export function AccentSwatches({ selected, onSelect }: Props) {
           onPress={() => onSelect(accent.color)}>
           {/* Fades rather than unmounts: `hidden` returns null on Android, which
               would collapse the circle it lives in. */}
-          <Icon
-            name={CHECK}
-            size={GLYPH}
-            color="#FFFFFF"
-            accessibilityLabel={
-              accent.color === selected ? `${accent.name}, selected` : accent.name
-            }
-            style={{ opacity: accent.color === selected ? 1 : 0 }}
-          />
+          {CHECK ? (
+            <Icon
+              name={CHECK}
+              size={GLYPH}
+              color="#FFFFFF"
+              accessibilityLabel={
+                accent.color === selected ? `${accent.name}, selected` : accent.name
+              }
+              style={{ opacity: accent.color === selected ? 1 : 0 }}
+            />
+          ) : (
+            <Text
+              style={{ width: GLYPH, height: GLYPH }}
+              textStyle={{ color: '#FFFFFF', textAlign: 'center', lineHeight: GLYPH }}>
+              {accent.color === selected ? '✓' : ''}
+            </Text>
+          )}
         </Row>
       ))}
     </Row>
