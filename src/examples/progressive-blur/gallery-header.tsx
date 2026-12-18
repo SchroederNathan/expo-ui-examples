@@ -2,12 +2,17 @@ import More from '@expo/material-symbols/more_horiz.xml';
 import Tune from '@expo/material-symbols/tune.xml';
 import { Icon, IconButton, Row, Text } from '@expo/ui/jetpack-compose';
 import { align, fillMaxWidth, padding, weight } from '@expo/ui/jetpack-compose/modifiers';
+import { useFonts } from 'expo-font';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const BUTTON_COLORS = { disabledContainerColor: '#00000038', disabledContentColor: '#ffffff' };
 
 export function GalleryHeader() {
   const { top } = useSafeAreaInsets();
+  // Google Fonts static instance with opsz 32, wght 700 and ROND 100.
+  const [fontLoaded] = useFonts({
+    GoogleSansFlexRounded: require('./fonts/google-sans-flex-rounded-bold.ttf'),
+  });
 
   return (
     <Row
@@ -17,6 +22,7 @@ export function GalleryHeader() {
         color="#ffffff"
         maxLines={1}
         style={{
+          fontFamily: fontLoaded ? 'GoogleSansFlexRounded' : 'sansSerif',
           fontSize: 32,
           fontWeight: '700',
           letterSpacing: -0.8,
