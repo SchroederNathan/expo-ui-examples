@@ -1,3 +1,4 @@
+import BlurLinear from '@expo/material-symbols/blur_linear.xml';
 import DevicesFold from '@expo/material-symbols/devices_fold.xml';
 import Palette from '@expo/material-symbols/palette.xml';
 import ProgressActivity from '@expo/material-symbols/progress_activity.xml';
@@ -17,6 +18,7 @@ import MaterialYouScreen from './material-you';
 import ExpressiveLoadersScreen from './expressive-loaders';
 import AppleZoomScreen from './apple-zoom';
 import MaterialCarouselScreen from './material-carousel';
+import ProgressiveBlurScreen from './progressive-blur';
 import MiniPlayerScreen from './mini-player';
 import ColorPickerScreen from './color-picker';
 import SplitViewScreen from './split-view';
@@ -165,6 +167,15 @@ export const EXAMPLES: Example[] = [
     platform: 'android',
     materialIcon: DevicesFold,
     screen: AndroidHingeScreen,
+  },
+  {
+    slug: 'progressive-blur',
+    title: 'Progressive Blur',
+    description: 'Photos blur behind the status and tab bars on Android 13+',
+    systemImage: 'photo.stack',
+    platform: 'android',
+    materialIcon: BlurLinear,
+    screen: ProgressiveBlurScreen,
   },
   ...UNIVERSAL_EXAMPLES,
 ];
