@@ -25,6 +25,7 @@ A collection of small, self-contained [`@expo/ui`](https://docs.expo.dev/version
 | [Expressive Loaders](src/examples/expressive-loaders) | Morphing `LoadingIndicator` and wavy progress indicators driven by a fake install |
 | [Material 3 Carousel](src/examples/material-carousel) | Hero, multi-browse, and uncontained native Compose carousels browsing one photo set |
 | [Hinge](src/examples/hinge/android.tsx) | Live `expo-hinge` angle and system status with grouped session stats and reset |
+| [Progressive Blur](src/examples/progressive-blur) | `BlurRadiusSpec.verticalGradient` blurs a scrolling photo grid behind the status bar and custom Material icon tabs on Android 13+ |
 
 ### Universal
 
